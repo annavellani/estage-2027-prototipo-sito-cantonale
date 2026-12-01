@@ -70,4 +70,20 @@ function menuEstage() {
   b.onclick = () => { const aperto = !m.classList.contains("aperto"); m.classList.toggle("aperto", aperto); b.setAttribute("aria-expanded", aperto); };
 }
 
-offerte(); storie(); modulo(); menuEstage();
+
+// Consigli per il colloquio, a rotazione (dal PDF della Cancelleria)
+function consigli() {
+  const frase = $(".consigli-frase"), conta = $(".consigli-conta"), avanti = $(".consigli-avanti");
+  if (!frase || !D.consigli) return;
+  const C = D.consigli; let i = 0, timer;
+  const mostra = n => {
+    frase.classList.add("nascosto");
+    setTimeout(() => { i = (n + C.length) % C.length; frase.textContent = C[i]; conta.textContent = `${i + 1} / ${C.length}`; frase.classList.remove("nascosto"); }, 300);
+  };
+  const riparti = () => { clearInterval(timer); timer = setInterval(() => mostra(i + 1), 9000); };
+  frase.textContent = C[0]; conta.textContent = `1 / ${C.length}`;
+  avanti.addEventListener("click", () => { mostra(i + 1); riparti(); });
+  riparti();
+}
+
+offerte(); storie(); modulo(); menuEstage(); consigli();

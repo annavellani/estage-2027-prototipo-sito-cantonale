@@ -164,3 +164,14 @@ details.faq p { margin: 0 0 14px; }
   .laterale.aperto { position: sticky; top: 50px; z-index: 19; max-height: calc(100vh - 60px); overflow-y: auto; box-shadow: 0 6px 14px #00000022; }
   .corpo > main { padding-top: 16px; }
 }
+
+/* Consigli per il colloquio (dal PDF «ABC per affrontare un colloquio di lavoro», Cancelleria dello Stato) */
+.consigli { margin-top: 34px; border: 1px solid var(--filo); border-left: 4px solid var(--link); padding: 18px 20px; background: #fff; }
+.consigli-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.consigli-conta { font-family: var(--cond); font-weight: 700; color: var(--muto); font-size: 14px; }
+.consigli-frase { font-size: 18px; line-height: 1.45; margin: 10px 0 14px; min-height: 2.9em; transition: opacity .35s; }
+.consigli-frase.nascosto { opacity: 0; }
+.consigli-piede { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+.consigli-avanti { font: inherit; font-size: 14px; color: var(--link); background: none; border: 1px solid var(--link); border-radius: 2px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.consigli-avanti:hover { background: var(--link); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .consigli-frase { transition: none; } }
