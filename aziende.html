@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Offri uno stage · Prototipo Estage (non ufficiale)</title>
-<link rel="stylesheet" href="assets/ti.css?v=1795653727">
+<link rel="stylesheet" href="assets/ti.css?v=20261203d">
 </head>
 <body>
 <div class="avviso"><b>Prototipo dimostrativo non ufficiale</b> di Anna Vellani: come potrebbe essere la pagina Estage con una gerarchia visiva nuova. Non è un sito del Cantone Ticino.</div>
@@ -27,7 +27,7 @@
 
     <p class="sopratitolo">Per aziende e servizi</p>
     <h1>Offri uno stage su Estage</h1>
-    <p class="introduzione">Oltre 5'000 universitari ticinesi studiano fuori Cantone. Compila l'offerta: il team Estage la verifica e la pubblica.</p>
+    <p class="introduzione">Trova il talento giusto per il tuo team. Raccontaci che stage offri e quali competenze cerchi. Il team Estage verifica e pubblica l’offerta.</p>
     <h2>Come funziona</h2>
     <div class="tre">
       <div><b>1</b><strong>Compili l'offerta</strong><br>Cinque minuti, con le competenze che cerchi.</div>
@@ -47,13 +47,21 @@
         <label>Retribuzione mensile (CHF) *<input name="paga" required inputmode="numeric"></label>
       </div>
       <label>Link all'annuncio o descrizione *<textarea name="descrizione" rows="4" required></textarea></label>
-      <div><strong style="font-size:14px">Competenze richieste *</strong><div class="chips" style="margin-top:8px"><label class="chip-check"><input type="checkbox" name="competenze" value="dati"><span>Analisi dei dati</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="scrittura"><span>Scrittura e comunicazione</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="lingue"><span>Lingue</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="diritto"><span>Diritto</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="economia"><span>Economia e finanza</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="scienze"><span>Scienze e ricerca</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="tecnica"><span>Tecnica e ingegneria</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="informatica"><span>Informatica</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="design"><span>Design e creatività</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="pubblico"><span>Contatto con il pubblico</span></label></div></div>
-      <div><button class="pulsante" type="submit">Invia per approvazione</button> <span class="nota-invio" id="nota-invio"></span></div>
+      <div><strong style="font-size:14px">Competenze richieste *</strong><div class="chips" id="competenze-richieste" style="margin-top:8px"><label class="chip-check"><input type="checkbox" name="competenze" value="dati"><span>Analisi dei dati</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="scrittura"><span>Scrittura e comunicazione</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="lingue"><span>Lingue</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="diritto"><span>Diritto</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="economia"><span>Economia e finanza</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="scienze"><span>Scienze e ricerca</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="tecnica"><span>Tecnica e ingegneria</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="informatica"><span>Informatica</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="design"><span>Design e creatività</span></label><label class="chip-check"><input type="checkbox" name="competenze" value="pubblico"><span>Contatto con il pubblico</span></label></div></div>
+      <div>
+        <label for="nuova-competenza">Aggiungi una competenza</label>
+        <div class="aggiungi-competenza">
+          <input id="nuova-competenza" placeholder="Es. Excel, Python, tedesco" maxlength="60" aria-describedby="nota-competenza">
+          <button class="pulsante secondario" id="aggiungi-competenza" type="button">Aggiungi</button>
+        </div>
+        <span class="nota-invio" id="nota-competenza" role="status"></span>
+      </div>
+      <div><button class="pulsante" type="submit">Invia per approvazione</button> <span class="nota-invio" id="nota-invio" role="status"></span></div>
     </form>
 
   </main>
 </div>
 <footer class="piede-cantone"><div class="contenitore">Prototipo dimostrativo realizzato da Anna Vellani per un colloquio. Contenuti tratti dalle pagine pubbliche di OltreconfiniTi ed Estage (www.ti.ch/oltreconfiniti), novembre 2026.</div></footer>
-<script src="assets/dati.js?v=1795653727"></script><script src="assets/ti.js?v=1795653727"></script>
+<script src="assets/dati.js?v=20261203"></script><script src="assets/ti.js?v=20261203d"></script>
 </body>
 </html>

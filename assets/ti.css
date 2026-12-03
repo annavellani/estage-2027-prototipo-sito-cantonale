@@ -165,13 +165,28 @@ details.faq p { margin: 0 0 14px; }
   .corpo > main { padding-top: 16px; }
 }
 
-/* Consigli per il colloquio (dal PDF «ABC per affrontare un colloquio di lavoro», Cancelleria dello Stato) */
-.consigli { margin-top: 34px; border: 1px solid var(--filo); border-left: 4px solid var(--link); padding: 18px 20px; background: #fff; }
-.consigli-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.consigli-conta { font-family: var(--cond); font-weight: 700; color: var(--muto); font-size: 14px; }
-.consigli-frase { font-size: 18px; line-height: 1.45; margin: 10px 0 14px; min-height: 2.9em; transition: opacity .35s; }
-.consigli-frase.nascosto { opacity: 0; }
-.consigli-piede { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; }
-.consigli-avanti { font: inherit; font-size: 14px; color: var(--link); background: none; border: 1px solid var(--link); border-radius: 2px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
-.consigli-avanti:hover { background: var(--link); color: #fff; }
-@media (prefers-reduced-motion: reduce) { .consigli-frase { transition: none; } }
+/* Consigli per il colloquio */
+.consigli {
+  margin-bottom: 12px;
+  color: var(--muto);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.consigli p { margin: 0; }
+.consigli strong { color: var(--testo); }
+
+/* Competenze personalizzate */
+.aggiungi-competenza { display: flex; gap: 8px; margin-top: 4px; }
+.aggiungi-competenza input { min-width: 0; flex: 1; }
+.aggiungi-competenza button { min-height: 44px; }
+.modulo .chip-check span { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.modulo .chip-check { min-width: 0; max-width: 100%; }
+.chip-check input:focus-visible + span { outline: 2px solid var(--testo); outline-offset: 2px; }
+#nota-competenza { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .corpo { grid-template-columns: minmax(0, 1fr); }
+  .modulo { padding: 16px; }
+  .modulo .due { grid-template-columns: minmax(0, 1fr); }
+  .modulo input, .modulo select, .modulo textarea { min-width: 0; }
+}

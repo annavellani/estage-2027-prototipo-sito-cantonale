@@ -52,14 +52,47 @@ function storie() {
 function modulo() {
   const f = $("#modulo-aziende"); if (!f) return;
   const nota = $("#nota-invio");
+  const campo = $("#nuova-competenza"), aggiungi = $("#aggiungi-competenza");
+  const elenco = $("#competenze-richieste"), stato = $("#nota-competenza");
+  function aggiungiCompetenza() {
+    const nome = campo.value.trim().replace(/\s+/g, " ");
+    if (!nome) { stato.textContent = "Scrivi il nome della competenza."; campo.focus(); return; }
+
+    const esistente = [...elenco.querySelectorAll(".chip-check")].find(
+      chip => chip.textContent.trim().toLocaleLowerCase("it") === nome.toLocaleLowerCase("it")
+    );
+    if (esistente) {
+      esistente.querySelector("input").checked = true;
+    } else {
+      const chip = document.createElement("label");
+      chip.className = "chip-check";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "competenze";
+      checkbox.value = nome;
+      checkbox.checked = true;
+      const testo = document.createElement("span");
+      testo.textContent = nome;
+      chip.append(checkbox, testo);
+      elenco.append(chip);
+    }
+    stato.textContent = `Competenza selezionata: ${nome}`;
+    campo.value = "";
+    campo.focus();
+  }
+  aggiungi.addEventListener("click", aggiungiCompetenza);
+  campo.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); aggiungiCompetenza(); }
+  });
   f.onsubmit = e => {
     e.preventDefault();
+    if (campo.value.trim()) aggiungiCompetenza();
     let ok = true;
     f.querySelectorAll("[required]").forEach(el => { const v = !el.value.trim(); el.classList.toggle("errore", v); if (v) ok = false; });
     const comp = f.querySelectorAll('input[name="competenze"]:checked').length;
     if (!ok || !comp) { nota.className = "nota-invio"; nota.textContent = !ok ? "Completa i campi evidenziati." : "Scegli almeno una competenza."; return; }
     nota.className = "nota-invio ok"; nota.textContent = "Grazie! L'offerta è in attesa di approvazione da parte del team Estage. (Prototipo: nessun dato inviato.)";
-    f.querySelector("button").disabled = true;
+    f.querySelector('button[type="submit"]').disabled = true;
   };
 }
 
@@ -73,17 +106,21 @@ function menuEstage() {
 
 // Consigli per il colloquio, a rotazione (dal PDF della Cancelleria)
 function consigli() {
-  const frase = $(".consigli-frase"), conta = $(".consigli-conta"), avanti = $(".consigli-avanti");
-  if (!frase || !D.consigli) return;
-  const C = D.consigli; let i = 0, timer;
-  const mostra = n => {
-    frase.classList.add("nascosto");
-    setTimeout(() => { i = (n + C.length) % C.length; frase.textContent = C[i]; conta.textContent = `${i + 1} / ${C.length}`; frase.classList.remove("nascosto"); }, 300);
-  };
-  const riparti = () => { clearInterval(timer); timer = setInterval(() => mostra(i + 1), 9000); };
-  frase.textContent = C[0]; conta.textContent = `1 / ${C.length}`;
-  avanti.addEventListener("click", () => { mostra(i + 1); riparti(); });
-  riparti();
+  const pagina = $("main");
+  if (!pagina || !D.consigli?.length) return;
+  pagina.insertAdjacentHTML("afterbegin", `
+    <aside class="consigli" aria-label="Consiglio per il colloquio">
+      <p><strong>Consiglio per il colloquio</strong> · <span class="consigli-frase"></span></p>
+    </aside>
+  `);
+  const frase = $(".consigli-frase");
+  let indice = 0;
+  frase.textContent = D.consigli[indice];
+
+  setInterval(() => {
+    indice = (indice + 1) % D.consigli.length;
+    frase.textContent = D.consigli[indice];
+  }, 20000);
 }
 
 offerte(); storie(); modulo(); menuEstage(); consigli();
