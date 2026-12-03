@@ -114,12 +114,17 @@ function consigli() {
     </aside>
   `);
   const frase = $(".consigli-frase");
-  let indice = 0;
-  frase.textContent = D.consigli[indice];
+  // Ogni visita riparte dal consiglio successivo all'ultimo visto (se il browser non salva nulla, uno a caso)
+  const n = D.consigli.length;
+  let indice;
+  try { const ultimo = parseInt(localStorage.getItem("consiglio-ultimo"), 10); indice = Number.isInteger(ultimo) ? (ultimo + 1) % n : Math.floor(Math.random() * n); }
+  catch (e) { indice = Math.floor(Math.random() * n); }
+  const mostra = () => { frase.textContent = D.consigli[indice]; try { localStorage.setItem("consiglio-ultimo", String(indice)); } catch (e) {} };
+  mostra();
 
   setInterval(() => {
-    indice = (indice + 1) % D.consigli.length;
-    frase.textContent = D.consigli[indice];
+    indice = (indice + 1) % n;
+    mostra();
   }, 20000);
 }
 
